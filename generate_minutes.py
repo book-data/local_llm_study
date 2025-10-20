@@ -9,7 +9,7 @@ model = WhisperModel("base", device="cpu")  # CPUでも動作可（GPUがあれ�
 
 segments, info = model.transcribe(AUDIO_FILE, beam_size=5)
 transcript = "\n".join([seg.text for seg in segments])
-print("✅ 音声の文字起こしが完了しました")
+print("音声の文字起こしが完了しました")
 
 # === ② テキスト → 議事録生成（LM Studio API） ===
 url = "http://localhost:1234/v1/chat/completions"
@@ -27,4 +27,4 @@ minutes = res.json()["choices"][0]["message"]["content"]
 
 # === ③ 出力を保存 ===
 Path("meeting_minutes.txt").write_text(minutes, encoding="utf-8")
-print("✅ 議事録を meeting_minutes.txt に出力しました！")
+print("議事録を meeting_minutes.txt に出力しました！")
